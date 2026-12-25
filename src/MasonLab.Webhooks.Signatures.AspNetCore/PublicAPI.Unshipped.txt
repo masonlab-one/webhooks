@@ -1,0 +1,31 @@
+#nullable enable
+MasonLab.Webhooks.Signatures.AspNetCore.IWebhookKeySource
+MasonLab.Webhooks.Signatures.AspNetCore.IWebhookKeySource.GetKeysAsync(string! name, MasonLab.Webhooks.Signatures.IWebhookSignatureScheme! scheme, Microsoft.AspNetCore.Http.HttpContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<System.Collections.Generic.IReadOnlyList<MasonLab.Webhooks.Signatures.WebhookKey!>!>
+MasonLab.Webhooks.Signatures.AspNetCore.IWebhookReplayGuard
+MasonLab.Webhooks.Signatures.AspNetCore.IWebhookReplayGuard.ReleaseAsync(string! name, string! deliveryId, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+MasonLab.Webhooks.Signatures.AspNetCore.IWebhookReplayGuard.TryClaimAsync(string! name, string! deliveryId, System.TimeSpan keepFor, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<bool>
+MasonLab.Webhooks.Signatures.AspNetCore.IWebhookSignatureFeature
+MasonLab.Webhooks.Signatures.AspNetCore.IWebhookSignatureFeature.Name.get -> string!
+MasonLab.Webhooks.Signatures.AspNetCore.IWebhookSignatureFeature.Verification.get -> MasonLab.Webhooks.Signatures.WebhookVerification!
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignatureAttribute
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignatureAttribute.Name.get -> string!
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignatureAttribute.OnResourceExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ResourceExecutingContext! context, Microsoft.AspNetCore.Mvc.Filters.ResourceExecutionDelegate! next) -> System.Threading.Tasks.Task!
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignatureAttribute.WebhookSignatureAttribute(string! name) -> void
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions.Add(string! name, MasonLab.Webhooks.Signatures.IWebhookSignatureScheme! scheme, string! secret, string? previousSecret = null) -> MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions!
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions.AddWithKeySource(string! name, MasonLab.Webhooks.Signatures.IWebhookSignatureScheme! scheme) -> MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions!
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions.MaxBodyBytes.get -> long
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions.MaxBodyBytes.set -> void
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions.RejectReplays.get -> bool
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions.RejectReplays.set -> void
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions.Tolerance.get -> System.TimeSpan
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions.Tolerance.set -> void
+MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions.WebhookSignaturesOptions() -> void
+Microsoft.AspNetCore.Builder.WebhookSignaturesApplicationBuilderExtensions
+Microsoft.AspNetCore.Builder.WebhookSignaturesEndpointConventionBuilderExtensions
+Microsoft.AspNetCore.Http.WebhookSignaturesHttpContextExtensions
+Microsoft.Extensions.DependencyInjection.WebhookSignaturesServiceCollectionExtensions
+static Microsoft.AspNetCore.Builder.WebhookSignaturesApplicationBuilderExtensions.UseWebhookSignatures(this Microsoft.AspNetCore.Builder.IApplicationBuilder! app) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Microsoft.AspNetCore.Builder.WebhookSignaturesEndpointConventionBuilderExtensions.RequireWebhookSignature<TBuilder>(this TBuilder builder, string! name) -> TBuilder
+static Microsoft.AspNetCore.Http.WebhookSignaturesHttpContextExtensions.GetWebhookVerification(this Microsoft.AspNetCore.Http.HttpContext! context) -> MasonLab.Webhooks.Signatures.WebhookVerification?
+static Microsoft.Extensions.DependencyInjection.WebhookSignaturesServiceCollectionExtensions.AddWebhookSignatures(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignaturesOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <PackageId>MasonLab.Webhooks.Signatures.AspNetCore</PackageId>
+    <Description>Verify incoming webhook signatures in ASP.NET Core before model binding: one [WebhookSignature("name")] attribute for controllers and minimal APIs, or .RequireWebhookSignature("name"), with the raw body, key rotation, per-tenant keys, a timestamp window, a replay guard and Problem Details refusals. Built on MasonLab.Webhooks.Signatures.</Description>
+    <PackageTags>aspnetcore;webhooks;webhook-signature;hmac;standard-webhooks;stripe;github;shopify;slack;polar;minimal-api;security</PackageTags>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MasonLab.Webhooks.Signatures/MasonLab.Webhooks.Signatures.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MasonLab.Webhooks.Signatures.Tests" />
+  </ItemGroup>
+</Project>
