@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <PackageId>MasonLab.Webhooks.Signatures.Redis</PackageId>
+    <Description>An atomic Redis replay guard for MasonLab.Webhooks.Signatures.AspNetCore: each webhook delivery id is claimed with SET NX and an expiry, so several app instances never accept the same delivery twice.</Description>
+    <PackageTags>aspnetcore;webhooks;webhook-signature;replay;idempotency;redis;stackexchange-redis</PackageTags>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="StackExchange.Redis" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MasonLab.Webhooks.Signatures.AspNetCore/MasonLab.Webhooks.Signatures.AspNetCore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MasonLab.Webhooks.Signatures.Redis.Tests" />
+  </ItemGroup>
+</Project>

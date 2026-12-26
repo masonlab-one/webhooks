@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <PackageId>MasonLab.Webhooks.Signatures</PackageId>
+    <Description>Sign and verify webhook signatures with HMAC-SHA256: Standard Webhooks (Polar, Svix, Resend and others), Stripe, GitHub, Shopify, Slack and any header-based HMAC scheme. Constant-time comparison, timestamp windows, key rotation and signing for senders and tests. No dependencies.</Description>
+    <PackageTags>webhooks;webhook-signature;hmac;hmac-sha256;standard-webhooks;stripe;github;shopify;slack;polar;security</PackageTags>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MasonLab.Webhooks.Signatures.Tests" />
+    <InternalsVisibleTo Include="MasonLab.Webhooks.Signatures.AspNetCore" />
+  </ItemGroup>
+</Project>

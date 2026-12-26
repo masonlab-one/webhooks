@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Package links point at the docs site
+        run: |
+          grep -q "<PackageProjectUrl>https://docs.masonlab.one/packages/webhooks/</PackageProjectUrl>" Directory.Build.props || { echo "::error::PackageProjectUrl in Directory.Build.props must be https://docs.masonlab.one/packages/webhooks/"; exit 1; }
+          grep -qF "https://docs.masonlab.one/packages/webhooks/" README.md || { echo "::error::README.md must link https://docs.masonlab.one/packages/webhooks/"; exit 1; }
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - run: dotnet test -c Release
+      - name: Redis tests on the oldest supported server
+        run: dotnet test tests/MasonLab.Webhooks.Signatures.Redis.Tests -c Release
+        env:
+          REDIS_IMAGE: redis:7.4
+      - run: dotnet format --verify-no-changes
+      - run: dotnet pack -c Release -o artifacts
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: artifacts/*nupkg
