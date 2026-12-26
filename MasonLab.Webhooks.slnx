@@ -3,9 +3,11 @@
     <Project Path="src/MasonLab.Webhooks.Signatures/MasonLab.Webhooks.Signatures.csproj" />
     <Project Path="src/MasonLab.Webhooks.Signatures.AspNetCore/MasonLab.Webhooks.Signatures.AspNetCore.csproj" />
     <Project Path="src/MasonLab.Webhooks.Signatures.Redis/MasonLab.Webhooks.Signatures.Redis.csproj" />
+    <Project Path="src/MasonLab.Webhooks.Signatures.EntityFrameworkCore/MasonLab.Webhooks.Signatures.EntityFrameworkCore.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MasonLab.Webhooks.Signatures.Tests/MasonLab.Webhooks.Signatures.Tests.csproj" />
     <Project Path="tests/MasonLab.Webhooks.Signatures.Redis.Tests/MasonLab.Webhooks.Signatures.Redis.Tests.csproj" />
+    <Project Path="tests/MasonLab.Webhooks.Signatures.EntityFrameworkCore.Tests/MasonLab.Webhooks.Signatures.EntityFrameworkCore.Tests.csproj" />
   </Folder>
 </Solution>

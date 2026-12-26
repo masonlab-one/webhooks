@@ -75,12 +75,56 @@ the connection's default database unless `Database` is set. A release deletes th
 claim's token, so a slow request that releases after its claim expired never removes a claim another instance made
 since. Tested on Redis 7.4 and 8.
 
-### Your own store
+### Several instances: the EF Core guard
 
-For another store, implement `IWebhookReplayGuard` with an atomic insert, such as a unique key in your database:
+`MasonLab.Webhooks.Signatures.EntityFrameworkCore` claims each id with a row in your own database. The row's key is the
+registration name and the delivery id, so when two instances insert the same delivery at once, the database accepts
+exactly one:
+
+```sh
+dotnet add package MasonLab.Webhooks.Signatures.EntityFrameworkCore
+```
 
 ```csharp
-builder.Services.AddSingleton<IWebhookReplayGuard, DatabaseReplayGuard>();
+public sealed class BillingDbContext(DbContextOptions<BillingDbContext> options) : DbContext(options)
+{
+    protected override void OnModelCreating(ModelBuilder modelBuilder) =>
+        modelBuilder.AddWebhookDeliveries(); // table WebhookDeliveries; pass a name and schema to change it
+}
+
+builder.Services.AddDbContext<BillingDbContext>(options => options.UseNpgsql(connectionString));
+builder.Services.AddWebhookSignatures(options => options.Add("stripe", WebhookSchemes.Stripe, secret));
+builder.Services.AddWebhookEntityFrameworkReplayGuard<BillingDbContext>();
+```
+
+Then add a migration for the new table. Each claim runs in its own context, outside your handler's work, so the claim
+is in place before the handler starts.
+
+```mermaid
+flowchart TD
+    A[Delivery verified] --> B{Live claim for<br/>name + delivery id?}
+    B -- yes --> R[401 Replayed]
+    B -- no --> C[Delete an expired claim<br/>for that id, if any]
+    C --> D[Insert the claim row]
+    D -- inserted --> H[Run the handler]
+    D -- unique key violation --> R
+```
+
+- **Expired claims:** a claim whose time has passed is deleted just before a new one is inserted. A background
+  service also deletes all expired rows every hour; set `PurgeEvery` to change that, or to `null` and call
+  `PurgeExpiredAsync()` from your own job runner.
+- **Releases:** a release deletes the row only while it still holds this claim's token, as with Redis.
+- **Long ids:** ids longer than 200 characters are stored as `sha256:` and their hash. Registration names can be at
+  most 100 characters.
+- **Providers:** any relational EF Core provider. Tested on PostgreSQL 17 and 19, SQL Server 2022 and 2025, MySQL 8.4
+  and 9.7, and SQLite. A naming convention you apply (such as snake case) also applies to this table.
+
+### Your own store
+
+For another store, implement `IWebhookReplayGuard` with an atomic insert:
+
+```csharp
+builder.Services.AddSingleton<IWebhookReplayGuard, MyReplayGuard>();
 ```
 
 Register it before or after `AddWebhookSignatures`; the built-in one is only added when none is registered.

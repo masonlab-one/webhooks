@@ -14,8 +14,10 @@ _Step 7 of 8 in the [reading order](README.md#reading-order)._
 
 ### `WebhookSchemes`
 
-`StandardWebhooks`, `Stripe`, `GitHub`, `Shopify`, `Slack` (stateless, safe to share), and
-`Hmac(HmacSchemeOptions options)`. See [Providers](flows/providers.md).
+`StandardWebhooks`, `Stripe`, `GitHub`, `Shopify`, `Slack`, `Mailgun` (stateless, safe to share), and
+`Hmac(HmacSchemeOptions options)`. `MailgunSignature(key, timestamp, token)` returns the hex signature Mailgun would
+send, for test bodies; `Mailgun.Sign` throws, because Mailgun signs inside the body. See
+[Providers](flows/providers.md).
 
 ### `HmacSchemeOptions` (record)
 
@@ -90,7 +92,7 @@ raw body.
 | Interface | Default | Replace it to |
 | --- | --- | --- |
 | `IWebhookKeySource` | keys from `Add` | load keys per tenant or from a vault. |
-| `IWebhookReplayGuard` | `IDistributedCache`, read then write | claim ids atomically (Redis package, or your database). |
+| `IWebhookReplayGuard` | `IDistributedCache`, read then write | claim ids atomically (the Redis or EF Core package). |
 | `IWebhookSignatureFeature` | | read `Name` and `Verification` from `HttpContext.Features`. |
 
 ### Logging
@@ -106,6 +108,20 @@ Category `MasonLab.Webhooks.Signatures.AspNetCore.WebhookSignatureMiddleware`: e
 | `RedisWebhookReplayGuard` | `SET NX PX` claims; releases with a compare-and-delete script. |
 | `RedisWebhookReplayGuardOptions.KeyPrefix` | Default `masonlab-webhooks:`. |
 | `RedisWebhookReplayGuardOptions.Database` | Default `-1`, the connection's default database. |
+
+## MasonLab.Webhooks.Signatures.EntityFrameworkCore
+
+| Member | What it does |
+| --- | --- |
+| `modelBuilder.AddWebhookDeliveries(table = "WebhookDeliveries", schema = null)` | Maps `WebhookDelivery`: key on name and delivery id, index on the expiry. |
+| `services.AddWebhookEntityFrameworkReplayGuard<TContext>(configure?)` | Replaces the replay guard with `EntityFrameworkWebhookReplayGuard<TContext>` and adds the purge service. |
+| `EntityFrameworkWebhookReplayGuard<TContext>` | Claims with an insert under the unique key; releases only its own claim. |
+| `EntityFrameworkWebhookReplayGuard<TContext>.PurgeExpiredAsync()` | Deletes expired claims; returns how many. |
+| `EntityFrameworkWebhookReplayGuardOptions.PurgeEvery` | Default one hour; `null` turns the background purge off. |
+| `WebhookDelivery` | `Name` (at most 100), `DeliveryId` (at most 200, longer ids stored as `sha256:` and their hash), `Token`, `ExpiresAt` (UTC). |
+
+Logging category `MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDeliveryPurgeService`: event 30 expired
+claims deleted (debug), 31 purge failed, retried on the next run (warning).
 
 ---
 

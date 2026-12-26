@@ -14,5 +14,6 @@ agree a disclosure date with you.
 
 ## Scope
 
-In scope: the `MasonLab.Webhooks.Signatures`, `MasonLab.Webhooks.Signatures.AspNetCore` and
-`MasonLab.Webhooks.Signatures.Redis` packages in this repository.
+In scope: the `MasonLab.Webhooks.Signatures`, `MasonLab.Webhooks.Signatures.AspNetCore`,
+`MasonLab.Webhooks.Signatures.Redis` and `MasonLab.Webhooks.Signatures.EntityFrameworkCore` packages in this
+repository.
