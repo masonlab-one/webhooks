@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <PackageId>MasonLab.Webhooks.Signatures.EntityFrameworkCore</PackageId>
+    <Description>An atomic EF Core replay guard for MasonLab.Webhooks.Signatures.AspNetCore: each webhook delivery id is claimed with a row under a unique key in your own database, so several app instances never accept the same delivery twice. Works with any relational EF Core provider.</Description>
+    <PackageTags>aspnetcore;webhooks;webhook-signature;replay;idempotency;entity-framework-core;efcore</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MasonLab.Webhooks.Signatures.AspNetCore/MasonLab.Webhooks.Signatures.AspNetCore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MasonLab.Webhooks.Signatures.EntityFrameworkCore.Tests" />
+  </ItemGroup>
+</Project>

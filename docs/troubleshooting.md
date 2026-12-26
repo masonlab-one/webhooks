@@ -31,8 +31,19 @@ could not be stored, so the claim is released.
 
 ## Does it work behind a load balancer?
 
-Yes. Add `MasonLab.Webhooks.Signatures.Redis` and call `AddWebhookRedisReplayGuard()`, so all instances share atomic
-claims, or register your own `IWebhookReplayGuard`.
+Yes. Add `MasonLab.Webhooks.Signatures.Redis` and call `AddWebhookRedisReplayGuard()`, or add
+`MasonLab.Webhooks.Signatures.EntityFrameworkCore` and call `AddWebhookEntityFrameworkReplayGuard<TContext>()`, so all
+instances share atomic claims. You can also register your own `IWebhookReplayGuard`.
+
+## The EF Core guard fails with "relation WebhookDeliveries does not exist"
+
+The model maps the table but the database doesn't have it yet. Call `modelBuilder.AddWebhookDeliveries()` in
+`OnModelCreating`, then add and apply a migration.
+
+## Mailgun webhooks are refused as `MissingSignature`
+
+The scheme reads JSON bodies and `application/x-www-form-urlencoded` posts. Legacy webhooks sent as
+`multipart/form-data` are not read; switch the webhook to Mailgun's current JSON format.
 
 ## Can I use it outside ASP.NET Core?
 

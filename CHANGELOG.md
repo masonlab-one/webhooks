@@ -7,6 +7,17 @@ in `PublicAPI.*.txt`) needs a new major version. All packages in this repository
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-26
+
+### Added
+
+- `MasonLab.Webhooks.Signatures.EntityFrameworkCore`: an atomic replay guard in your own database through any
+  relational EF Core provider. `modelBuilder.AddWebhookDeliveries()`, `AddWebhookEntityFrameworkReplayGuard<TContext>()`,
+  `EntityFrameworkWebhookReplayGuard<TContext>` (claims with an insert under a unique key, token-checked release,
+  `PurgeExpiredAsync`), `EntityFrameworkWebhookReplayGuardOptions.PurgeEvery` and `WebhookDelivery`.
+- `WebhookSchemes.Mailgun`, which reads the signature from the body of JSON and form-encoded Mailgun webhooks, and
+  `WebhookSchemes.MailgunSignature` to build signed test bodies.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

@@ -1,0 +1,27 @@
+#nullable enable
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.EntityFrameworkWebhookReplayGuard<TContext>
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.EntityFrameworkWebhookReplayGuard<TContext>.EntityFrameworkWebhookReplayGuard(Microsoft.Extensions.DependencyInjection.IServiceScopeFactory! scopes, System.TimeProvider! time) -> void
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.EntityFrameworkWebhookReplayGuard<TContext>.PurgeExpiredAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.EntityFrameworkWebhookReplayGuard<TContext>.ReleaseAsync(string! name, string! deliveryId, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.EntityFrameworkWebhookReplayGuard<TContext>.TryClaimAsync(string! name, string! deliveryId, System.TimeSpan keepFor, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<bool>
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.EntityFrameworkWebhookReplayGuardOptions
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.EntityFrameworkWebhookReplayGuardOptions.EntityFrameworkWebhookReplayGuardOptions() -> void
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.EntityFrameworkWebhookReplayGuardOptions.PurgeEvery.get -> System.TimeSpan?
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.EntityFrameworkWebhookReplayGuardOptions.PurgeEvery.set -> void
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery.DeliveryId.get -> string!
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery.DeliveryId.init -> void
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery.ExpiresAt.get -> System.DateTime
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery.ExpiresAt.init -> void
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery.Name.get -> string!
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery.Name.init -> void
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery.Token.get -> string!
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery.Token.init -> void
+MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery.WebhookDelivery() -> void
+Microsoft.EntityFrameworkCore.WebhookDeliveryModelBuilderExtensions
+Microsoft.Extensions.DependencyInjection.EntityFrameworkWebhookServiceCollectionExtensions
+const MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery.MaxDeliveryIdLength = 200 -> int
+const MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery.MaxNameLength = 100 -> int
+const MasonLab.Webhooks.Signatures.EntityFrameworkCore.WebhookDelivery.TokenLength = 32 -> int
+static Microsoft.EntityFrameworkCore.WebhookDeliveryModelBuilderExtensions.AddWebhookDeliveries(this Microsoft.EntityFrameworkCore.ModelBuilder! modelBuilder, string! table = "WebhookDeliveries", string? schema = null) -> Microsoft.EntityFrameworkCore.ModelBuilder!
+static Microsoft.Extensions.DependencyInjection.EntityFrameworkWebhookServiceCollectionExtensions.AddWebhookEntityFrameworkReplayGuard<TContext>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<MasonLab.Webhooks.Signatures.EntityFrameworkCore.EntityFrameworkWebhookReplayGuardOptions!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

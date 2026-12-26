@@ -22,6 +22,12 @@ jobs:
         run: dotnet test tests/MasonLab.Webhooks.Signatures.Redis.Tests -c Release
         env:
           REDIS_IMAGE: redis:7.4
+      - name: EF Core tests on the oldest supported servers
+        run: dotnet test tests/MasonLab.Webhooks.Signatures.EntityFrameworkCore.Tests -c Release
+        env:
+          POSTGRES_IMAGE: postgres:17
+          SQLSERVER_IMAGE: mcr.microsoft.com/mssql/server:2022-latest
+          MYSQL_IMAGE: mysql:8.4
       - run: dotnet format --verify-no-changes
       - run: dotnet pack -c Release -o artifacts
       - uses: actions/upload-artifact@v7

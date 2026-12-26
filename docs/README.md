@@ -10,9 +10,10 @@ How the webhook packages check incoming deliveries and sign outgoing ones. The p
 | `MasonLab.Webhooks.Signatures` | You verify or sign outside ASP.NET Core: a queue consumer, a function, a test, a sender. |
 | `MasonLab.Webhooks.Signatures.AspNetCore` | You receive webhooks in an ASP.NET Core app, with controllers or minimal APIs. |
 | `MasonLab.Webhooks.Signatures.Redis` | That app runs on more than one instance and you use Redis. |
+| `MasonLab.Webhooks.Signatures.EntityFrameworkCore` | That app runs on more than one instance and keeps its data through EF Core. |
 
-The ASP.NET Core package depends on the core package, and the Redis package on the ASP.NET Core one, so installing one
-brings what it needs.
+The ASP.NET Core package depends on the core package, and the Redis and EF Core packages on the ASP.NET Core one, so
+installing one brings what it needs.
 
 ## Reading order
 

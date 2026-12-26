@@ -1,13 +1,1 @@
 #nullable enable
-MasonLab.Webhooks.Signatures.Redis.RedisWebhookReplayGuard
-MasonLab.Webhooks.Signatures.Redis.RedisWebhookReplayGuard.RedisWebhookReplayGuard(StackExchange.Redis.IConnectionMultiplexer! redis, Microsoft.Extensions.Options.IOptions<MasonLab.Webhooks.Signatures.Redis.RedisWebhookReplayGuardOptions!>! options, System.TimeProvider! time) -> void
-MasonLab.Webhooks.Signatures.Redis.RedisWebhookReplayGuard.ReleaseAsync(string! name, string! deliveryId, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
-MasonLab.Webhooks.Signatures.Redis.RedisWebhookReplayGuard.TryClaimAsync(string! name, string! deliveryId, System.TimeSpan keepFor, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<bool>
-MasonLab.Webhooks.Signatures.Redis.RedisWebhookReplayGuardOptions
-MasonLab.Webhooks.Signatures.Redis.RedisWebhookReplayGuardOptions.Database.get -> int
-MasonLab.Webhooks.Signatures.Redis.RedisWebhookReplayGuardOptions.Database.set -> void
-MasonLab.Webhooks.Signatures.Redis.RedisWebhookReplayGuardOptions.KeyPrefix.get -> string!
-MasonLab.Webhooks.Signatures.Redis.RedisWebhookReplayGuardOptions.KeyPrefix.set -> void
-MasonLab.Webhooks.Signatures.Redis.RedisWebhookReplayGuardOptions.RedisWebhookReplayGuardOptions() -> void
-Microsoft.Extensions.DependencyInjection.RedisWebhookServiceCollectionExtensions
-static Microsoft.Extensions.DependencyInjection.RedisWebhookServiceCollectionExtensions.AddWebhookRedisReplayGuard(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<MasonLab.Webhooks.Signatures.Redis.RedisWebhookReplayGuardOptions!>? configure = null, System.Func<System.IServiceProvider!, StackExchange.Redis.IConnectionMultiplexer!>? connection = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

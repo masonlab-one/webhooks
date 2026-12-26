@@ -37,6 +37,22 @@ public static class WebhookSchemes
     /// <summary>Slack: <c>X-Slack-Signature: v0=&lt;hex&gt;</c> over <c>v0:timestamp:body</c>, with <c>X-Slack-Request-Timestamp</c>.</summary>
     public static IWebhookSignatureScheme Slack { get; } = new SlackScheme();
 
+    /// <summary>
+    /// Mailgun: the signature sits in the body, as <c>signature.timestamp</c>, <c>signature.token</c> and
+    /// <c>signature.signature</c> in JSON webhooks or as form fields in legacy ones. It is the hex HMAC-SHA256 of the
+    /// timestamp followed by the token, under the webhook signing key as written; the token is the delivery id. Mailgun
+    /// does not sign the event data. <see cref="IWebhookSignatureScheme.Sign"/> throws for this scheme; use
+    /// <see cref="MailgunSignature"/> to build a signed test body.
+    /// </summary>
+    public static IWebhookSignatureScheme Mailgun { get; } = new MailgunScheme();
+
+    /// <summary>The hex signature Mailgun would send with <paramref name="timestamp"/> and <paramref name="token"/>.</summary>
+    /// <param name="key">The webhook signing key.</param>
+    /// <param name="timestamp">The Unix seconds, as text.</param>
+    /// <param name="token">The random token, which names the delivery.</param>
+    /// <returns>The lower-case hex signature.</returns>
+    public static string MailgunSignature(WebhookKey key, string timestamp, string token) => MailgunScheme.Signature(key, timestamp, token);
+
     /// <summary>A header-based HMAC-SHA256 scheme of your own.</summary>
     /// <param name="options">Where the signature sits and what is signed.</param>
     /// <returns>The scheme.</returns>
