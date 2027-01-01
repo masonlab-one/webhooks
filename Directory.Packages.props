@@ -11,7 +11,7 @@
     <!-- The MySQL provider (tests only) has no release for .NET 11 yet, so its tests run on net10.0 only. -->
     <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.12" />
     <!-- Lifts the PKCS library the MySQL provider brings in past known vulnerabilities (tests only). -->
-    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.0" />
